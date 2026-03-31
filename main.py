@@ -1,4 +1,7 @@
 import sys
+import string
+from functools import reduce
+import math
 
 
 # Задание 1
@@ -163,53 +166,171 @@ def thirteenth_task():
     print(any(x == '0' for x in sys.stdin.read().split()))
 
 
+# Задание 14
+def fourteenth_task():
+    words = sys.stdin.read().split()
+    first_occurrences = {}
+    punctuation_to_strip = string.punctuation
+
+    for index, word in enumerate(words):
+        clean_word = word.strip(punctuation_to_strip)
+
+        if clean_word and clean_word[0].isupper():
+            if clean_word not in first_occurrences:
+                first_occurrences[clean_word] = index
+
+    sorted_words = sorted(first_occurrences.keys())
+
+    for word in sorted_words:
+        print(f"{first_occurrences[word]} - {word}")
+
+
+# Задание 15
+def fifteenth_task():
+    lines_list = [line.strip() for line in sys.stdin]
+    min_word = reduce(lambda x, y: x if x < y else y, lines_list)
+
+    print(min_word)
+
+
+# Задание 16
+def sixteenth_task():
+    numbers = (int(x) for x in sys.stdin.read().split())
+    result = reduce(math.gcd, numbers)
+    print(result)
+
+
+# Задание 17
+def check_password(func):
+    def wrapper(*args, **kwargs):
+        entered_password = input("Введите пароль: ")
+
+        if entered_password == "password":
+            return func(*args, **kwargs)
+        else:
+            print("В доступе отказано")
+            return None
+
+    return wrapper
+
+
+# Задание 18
+def check_password_generator(correct_password):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            entered_password = input("Введите пароль: ")
+
+            if entered_password == correct_password:
+                return func(*args, **kwargs)
+            else:
+                print("В доступе отказано")
+                return None
+
+        return wrapper
+
+    return decorator
+
+
+# Задание 19
+def cached(func):
+    cache = {}
+
+    def wrapper(*args, **kwargs):
+        key = (args, frozenset(kwargs.items()))
+
+        if key not in cache:
+            cache[key] = func(*args, **kwargs)
+
+        return cache[key]
+
+    return wrapper
+
+
 def main():
+    print("Задание 1:")
+    first_task()
 
-    # print("Задание 2:")
-    # print(*factorials(7))
+    print("Задание 2:")
+    print(*factorials(7))
 
-    # print("Задание 3:")
-    # print(*square_fibonacci(7))
+    print("Задание 3:")
+    print(*square_fibonacci(7))
 
-    # print("Задание 4:")
-    # print(*russian_generator())
+    print("Задание 4:")
+    print(*russian_generator())
 
-    # print("Задание 5:")
-    # print(*fifth_task())
+    print("Задание 5:")
+    print(*fifth_task())
 
-    # print("Задание 6:")
-    # operation = arithmetic_operation('+')
-    # print(operation(1, 4))
-    # operation = arithmetic_operation('*')
-    # print(operation(1, 4))
+    print("Задание 6:")
+    operation = arithmetic_operation('+')
+    print(operation(1, 4))
+    operation = arithmetic_operation('*')
+    print(operation(1, 4))
 
-    # print("Задание 7:")
-    # values = [0, 2, 10, 6]
-    # if same_by(lambda x: x % 2, values):
-    #     print('same')
-    # else:
-    #     print('different')
+    print("Задание 7:")
+    values = [0, 2, 10, 6]
+    if same_by(lambda x: x % 2, values):
+        print('same')
+    else:
+        print('different')
 
-    # print("Задание 8:")
-    # print_operation_table(lambda x, y: x * y)
+    print("Задание 8:")
+    print_operation_table(lambda x, y: x * y)
 
-    # print("Задание 9:")
-    # main_ninth("anastasia", "nsyatos")
-    # main_ninth("eugene", "aanig")
-    # ask_password("anastasia", "nsyatos", lambda login: print('super'), lambda login, err: print('bad'))
+    print("Задание 9:")
+    main_ninth("anastasia", "nsyatos")
+    main_ninth("eugene", "aanig")
+    ask_password("anastasia", "nsyatos", lambda login: print('super'), lambda login, err: print('bad'))
 
-    # print("Задание 10:")
-    # tenth_task()
+    print("Задание 10:")
+    tenth_task()
 
-    # print("Задание 11:")
-    # eleventh_task()
+    print("Задание 11:")
+    eleventh_task()
 
-    # print("Задание 12:")
-    # coordinates_list = [(3, 4), (-3, 4), (5, 0), (0, 5), (0, 0), (1, 1)]
-    # print(twelfth_task(coordinates_list))
+    print("Задание 12:")
+    coordinates_list = [(3, 4), (-3, 4), (5, 0), (0, 5), (0, 0), (1, 1)]
+    print(twelfth_task(coordinates_list))
 
     print("Задание 13:")
     thirteenth_task()
+
+    print("Задание 14:")
+    fourteenth_task()
+
+    print("Задание 15:")
+    fifteenth_task()
+
+    print("Задание 16:")
+    sixteenth_task()
+
+    print("Задание 17:")
+
+    @check_password
+    def protected_function():
+        return ":)"
+
+    print(protected_function())
+
+    print("Задание 18:")
+
+    @check_password_generator("qwerty123")
+    def very_protected_function():
+        return ":("
+
+    print(very_protected_function())
+
+    print("Задание 19:")
+
+    @cached
+    def fib(n):
+        if n == 1 or n == 2:
+            return 1
+        else:
+            return fib(n - 1) + fib(n - 2)
+
+    print(fib(9))
 
 
 main()
